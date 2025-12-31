@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Estudiantes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease;
+            transition: transform 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateX(10px);
+        }
+
+        .student-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .badge-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stats-container h2 {
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            animation: slideIn 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Sistema de Gestión de Estudiantes</h1>
+            <p>Gestiona y monitorea el rendimiento académico</p>
+        </div>
+
+        <div class="card">
+            <h2 style="color: #667eea; margin-bottom: 25px;">➕ Agregar Estudiante</h2>
+            
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez García">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" id="edad" min="15" max="100" placeholder="Ej: 20">
+                </div>
+                <div class="form-group">
+                    <label>Carrera</label>
+                    <input type="text" id="carrera" placeholder="Ej: Ingeniería en Sistemas">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nota 1 (0-10)</label>
+                    <input type="number" id="nota1" min="0" max="10" step="0.1" placeholder="0-10">
+                </div>
+                <div class="form-group">
+                    <label>Nota 2 (0-10)</label>
+                    <input type="number" id="nota2" min="0" max="10" step="0.1" placeholder="0-10">
+                </div>
+                <div class="form-group">
+                    <label>Nota 3 (0-10)</label>
+                    <input type="number" id="nota3" min="0" max="10" step="0.1" placeholder="0-10">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="agregarEstudiante()">✓ Agregar Estudiante</button>
+                <button class="btn btn-secondary" onclick="mostrarEstudiantes()">👥 Ver Estudiantes</button>
+                <button class="btn btn-info" onclick="calcularPromedioGeneral()">📊 Estadísticas</button>
+            </div>
+        </div>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        class Estudiante {
+            constructor(nombre, edad, carrera) {
+                this.nombre = nombre;
+                this.edad = edad;
+                this.carrera = carrera;
+                this.notas = [];
+            }
+            
+            agregarNota(nota) {
+                if (nota >= 0 && nota <= 10) {
+                    this.notas.push(nota);
+                }
+            }
+            
+            calcularPromedio() {
+                if (this.notas.length === 0) return 0;
+                let suma = 0;
+                for (let nota of this.notas) {
+                    suma += nota;
+                }
+                return suma / this.notas.length;
+            }
+            
+            estaAprobado() {
+                return this.calcularPromedio() >= 7;
+            }
+            
+            obtenerInformacion() {
+                const promedio = this.calcularPromedio();
+                const estado = this.estaAprobado();
+                
+                return `
+                    <div class="student-card">
+                        <h3>🎓 ${this.nombre}</h3>
+                        <div class="student-info">
+                            <div class="info-item">
+                                <strong>Edad</strong>
+                                ${this.edad} años
+                            </div>
+                            <div class="info-item">
+                                <strong>Carrera</strong>
+                                ${this.carrera}
+                            </div>
+                            <div class="info-item">
+                                <strong>Notas</strong>
+                                ${this.notas.join(', ')}
+                            </div>
+                            <div class="info-item">
+                                <strong>Promedio</strong>
+                                ${promedio.toFixed(2)}
+                            </div>
+                        </div>
+                        <span class="badge ${estado ? 'badge-success' : 'badge-danger'}">
+                            ${estado ? '✓ APROBADO' : '✗ REPROBADO'}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+        
+        class SistemaEstudiantes {
+            constructor() {
+                this.estudiantes = [];
+            }
+            
+            agregarEstudiante(estudiante) {
+                this.estudiantes.push(estudiante);
+            }
+            
+            obtenerTodosLosEstudiantes() {
+                return this.estudiantes;
+            }
+            
+            calcularPromedioGeneral() {
+                if (this.estudiantes.length === 0) return 0;
+                let sumaPromedios = 0;
+                for (let estudiante of this.estudiantes) {
+                    sumaPromedios += estudiante.calcularPromedio();
+                }
+                return sumaPromedios / this.estudiantes.length;
+            }
+            
+            contarAprobados() {
+                let contador = 0;
+                for (let estudiante of this.estudiantes) {
+                    if (estudiante.estaAprobado()) {
+                        contador++;
+                    }
+                }
+                return contador;
+            }
+            
+            contarReprobados() {
+                return this.estudiantes.length - this.contarAprobados();
+            }
+        }
+        
+        const sistema = new SistemaEstudiantes();
+        
+        function agregarEstudiante() {
+            const nombre = document.getElementById('nombre').value;
+            const edad = parseInt(document.getElementById('edad').value);
+            const carrera = document.getElementById('carrera').value;
+            const nota1 = parseFloat(document.getElementById('nota1').value);
+            const nota2 = parseFloat(document.getElementById('nota2').value);
+            const nota3 = parseFloat(document.getElementById('nota3').value);
+            
+            if (!nombre || !edad || !carrera) {
+                alert('⚠️ Por favor, completa todos los campos');
+                return;
+            }
+            
+            if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3)) {
+                alert('⚠️ Por favor, ingresa las tres notas');
+                return;
+            }
+            
+            const nuevoEstudiante = new Estudiante(nombre, edad, carrera);
+            nuevoEstudiante.agregarNota(nota1);
+            nuevoEstudiante.agregarNota(nota2);
+            nuevoEstudiante.agregarNota(nota3);
+            
+            sistema.agregarEstudiante(nuevoEstudiante);
+            
+            document.getElementById('resultado').innerHTML = `
+                <div class="card success-message">
+                    <h3>✓ ¡Estudiante Registrado!</h3>
+                    <p><strong>${nombre}</strong> ha sido agregado exitosamente</p>
+                    <p>Promedio obtenido: <strong>${nuevoEstudiante.calcularPromedio().toFixed(2)}</strong></p>
+                </div>
+            `;
+            
+            document.getElementById('nombre').value = '';
+            document.getElementById('edad').value = '';
+            document.getElementById('carrera').value = '';
+            document.getElementById('nota1').value = '';
+            document.getElementById('nota2').value = '';
+            document.getElementById('nota3').value = '';
+        }
+        
+        function mostrarEstudiantes() {
+            const estudiantes = sistema.obtenerTodosLosEstudiantes();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (estudiantes.length === 0) {
+                resultadoDiv.innerHTML = `
+                    <div class="card empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <h3>No hay estudiantes registrados</h3>
+                        <p>Comienza agregando tu primer estudiante</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="card"><h2 style="color: #667eea; margin-bottom: 20px;">📋 Lista de Estudiantes</h2>';
+            
+            for (let estudiante of estudiantes) {
+                html += estudiante.obtenerInformacion();
+            }
+            
+            html += '</div>';
+            resultadoDiv.innerHTML = html;
+        }
+        
+        function calcularPromedioGeneral() {
+            const estudiantes = sistema.obtenerTodosLosEstudiantes();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (estudiantes.length === 0) {
+                resultadoDiv.innerHTML = `
+                    <div class="card empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <h3>No hay datos para mostrar</h3>
+                        <p>Agrega estudiantes para ver las estadísticas</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const promedioGeneral = sistema.calcularPromedioGeneral();
+            const aprobados = sistema.contarAprobados();
+            const reprobados = sistema.contarReprobados();
+            
+            resultadoDiv.innerHTML = `
+                <div class="card stats-container">
+                    <h2>📊 Estadísticas Generales</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Estudiantes</div>
+                            <div class="stat-number">${estudiantes.length}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Promedio General</div>
+                            <div class="stat-number">${promedioGeneral.toFixed(2)}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Aprobados</div>
+                            <div class="stat-number">${aprobados}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Reprobados</div>
+                            <div class="stat-number">${reprobados}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

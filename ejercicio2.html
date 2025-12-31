@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .material-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .material-option {
+            padding: 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .material-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .material-option.active {
+            border-color: #2a5298;
+            background: linear-gradient(135deg, #2a5298 0%, #7e22ce 100%);
+            color: white;
+        }
+
+        .material-option .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .material-option .label {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-libro {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-revista {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-dvd {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .material-card {
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            animation: slideIn 0.5s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .material-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .libro-card {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        }
+
+        .libro-card::before {
+            background: #11998e;
+        }
+
+        .revista-card {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+
+        .revista-card::before {
+            background: #4facfe;
+        }
+
+        .dvd-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .dvd-card::before {
+            background: #fa709a;
+        }
+
+        .material-card h4 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .material-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-badge {
+            background: rgba(255,255,255,0.8);
+            padding: 12px 18px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-badge strong {
+            display: block;
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .disponible {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .prestado {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .stats-container h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .stat-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.3);
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #666;
+        }
+
+        .empty-state .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .material-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Sistema de Gestión de Biblioteca</h1>
+            <p>Organiza y controla tu colección multimedia</p>
+        </div>
+
+        <div class="card">
+            <h2>➕ Agregar Material a la Biblioteca</h2>
+            
+            <div class="material-selector">
+                <div class="material-option" onclick="seleccionarTipo('libro')">
+                    <div class="icon">📚</div>
+                    <div class="label">Libro</div>
+                </div>
+                <div class="material-option" onclick="seleccionarTipo('revista')">
+                    <div class="icon">📰</div>
+                    <div class="label">Revista</div>
+                </div>
+                <div class="material-option" onclick="seleccionarTipo('dvd')">
+                    <div class="icon">💿</div>
+                    <div class="label">DVD</div>
+                </div>
+            </div>
+
+            <div id="camposComunes" class="hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="titulo" placeholder="Título del material">
+                    </div>
+                    <div class="form-group">
+                        <label>Año de Publicación</label>
+                        <input type="number" id="anio" min="1900" max="2024" placeholder="AAAA">
+                    </div>
+                </div>
+            </div>
+
+            <div id="camposLibro" class="hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Autor</label>
+                        <input type="text" id="autor" placeholder="Nombre del autor">
+                    </div>
+                    <div class="form-group">
+                        <label>ISBN</label>
+                        <input type="text" id="isbn" placeholder="978-XXXXXXXXXX">
+                    </div>
+                </div>
+            </div>
+
+            <div id="camposRevista" class="hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Número de Edición</label>
+                        <input type="number" id="numeroEdicion" placeholder="Ej: 125">
+                    </div>
+                    <div class="form-group">
+                        <label>Editorial</label>
+                        <input type="text" id="editorial" placeholder="Nombre de la editorial">
+                    </div>
+                </div>
+            </div>
+
+            <div id="camposDVD" class="hidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Director</label>
+                        <input type="text" id="director" placeholder="Nombre del director">
+                    </div>
+                    <div class="form-group">
+                        <label>Duración (minutos)</label>
+                        <input type="number" id="duracion" min="1" placeholder="Ej: 120">
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-libro" id="btnAgregar" onclick="agregarMaterial()" style="display:none;">✓ Agregar Material</button>
+                <button class="btn btn-revista" onclick="mostrarInventario()">📋 Ver Inventario</button>
+                <button class="btn btn-info" onclick="mostrarEstadisticas()">📊 Estadísticas</button>
+            </div>
+        </div>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        let tipoSeleccionado = '';
+
+        class Material {
+            #titulo;
+            #anio;
+            #disponible;
+            
+            constructor(titulo, anio) {
+                this.#titulo = titulo;
+                this.#anio = anio;
+                this.#disponible = true;
+            }
+            
+            get titulo() { return this.#titulo; }
+            get anio() { return this.#anio; }
+            get disponible() { return this.#disponible; }
+            
+            prestar() {
+                if (this.#disponible) {
+                    this.#disponible = false;
+                    return true;
+                }
+                return false;
+            }
+            
+            devolver() {
+                this.#disponible = true;
+            }
+            
+            obtenerDetalles() {
+                return `
+                    <strong>Título:</strong> ${this.#titulo}<br>
+                    <strong>Año:</strong> ${this.#anio}<br>
+                `;
+            }
+            
+            static validarAnio(anio) {
+                const anioActual = new Date().getFullYear();
+                return anio >= 1900 && anio <= anioActual;
+            }
+        }
+        
+        class Libro extends Material {
+            constructor(titulo, anio, autor, isbn) {
+                super(titulo, anio);
+                this.autor = autor;
+                this.isbn = isbn;
+            }
+            
+            obtenerDetalles() {
+                const estado = this.disponible ? 'Disponible' : 'Prestado';
+                return `
+                    <div class="material-card libro-card">
+                        <h4>📚 LIBRO</h4>
+                        <div class="material-info">
+                            <div class="info-badge">
+                                <strong>TÍTULO</strong>
+                                ${this.titulo}
+                            </div>
+                            <div class="info-badge">
+                                <strong>AUTOR</strong>
+                                ${this.autor}
+                            </div>
+                            <div class="info-badge">
+                                <strong>AÑO</strong>
+                                ${this.anio}
+                            </div>
+                            <div class="info-badge">
+                                <strong>ISBN</strong>
+                                ${this.isbn}
+                            </div>
+                        </div>
+                        <span class="status-badge ${this.disponible ? 'disponible' : 'prestado'}">
+                            ${this.disponible ? '✓ Disponible' : '⊗ Prestado'}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+        
+        class Revista extends Material {
+            constructor(titulo, anio, numeroEdicion, editorial) {
+                super(titulo, anio);
+                this.numeroEdicion = numeroEdicion;
+                this.editorial = editorial;
+            }
+            
+            obtenerDetalles() {
+                return `
+                    <div class="material-card revista-card">
+                        <h4>📰 REVISTA</h4>
+                        <div class="material-info">
+                            <div class="info-badge">
+                                <strong>TÍTULO</strong>
+                                ${this.titulo}
+                            </div>
+                            <div class="info-badge">
+                                <strong>EDICIÓN</strong>
+                                #${this.numeroEdicion}
+                            </div>
+                            <div class="info-badge">
+                                <strong>EDITORIAL</strong>
+                                ${this.editorial}
+                            </div>
+                            <div class="info-badge">
+                                <strong>AÑO</strong>
+                                ${this.anio}
+                            </div>
+                        </div>
+                        <span class="status-badge ${this.disponible ? 'disponible' : 'prestado'}">
+                            ${this.disponible ? '✓ Disponible' : '⊗ Prestado'}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+        
+        class DVD extends Material {
+            constructor(titulo, anio, director, duracion) {
+                super(titulo, anio);
+                this.director = director;
+                this.duracion = duracion;
+            }
+            
+            obtenerDetalles() {
+                const horas = Math.floor(this.duracion / 60);
+                const minutos = this.duracion % 60;
+                return `
+                    <div class="material-card dvd-card">
+                        <h4>💿 DVD</h4>
+                        <div class="material-info">
+                            <div class="info-badge">
+                                <strong>TÍTULO</strong>
+                                ${this.titulo}
+                            </div>
+                            <div class="info-badge">
+                                <strong>DIRECTOR</strong>
+                                ${this.director}
+                            </div>
+                            <div class="info-badge">
+                                <strong>DURACIÓN</strong>
+                                ${horas}h ${minutos}m
+                            </div>
+                            <div class="info-badge">
+                                <strong>AÑO</strong>
+                                ${this.anio}
+                            </div>
+                        </div>
+                        <span class="status-badge ${this.disponible ? 'disponible' : 'prestado'}">
+                            ${this.disponible ? '✓ Disponible' : '⊗ Prestado'}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+        
+        class Biblioteca {
+            constructor(nombre) {
+                this.nombre = nombre;
+                this.materiales = [];
+            }
+            
+            agregarMaterial(material) {
+                this.materiales.push(material);
+            }
+            
+            obtenerTodosMateriales() {
+                return this.materiales;
+            }
+            
+            contarPorTipo(tipo) {
+                return this.materiales.filter(m => m instanceof tipo).length;
+            }
+            
+            contarDisponibles() {
+                return this.materiales.filter(m => m.disponible).length;
+            }
+        }
+        
+        const biblioteca = new Biblioteca("Biblioteca Central");
+        
+        function seleccionarTipo(tipo) {
+            tipoSeleccionado = tipo;
+            
+            document.querySelectorAll('.material-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            event.target.closest('.material-option').classList.add('active');
+            
+            document.getElementById('camposComunes').classList.remove('hidden');
+            document.getElementById('camposLibro').classList.add('hidden');
+            document.getElementById('camposRevista').classList.add('hidden');
+            document.getElementById('camposDVD').classList.add('hidden');
+            document.getElementById('btnAgregar').style.display = 'inline-block';
+            
+            if (tipo === 'libro') {
+                document.getElementById('camposLibro').classList.remove('hidden');
+            } else if (tipo === 'revista') {
+                document.getElementById('camposRevista').classList.remove('hidden');
+            } else if (tipo === 'dvd') {
+                document.getElementById('camposDVD').classList.remove('hidden');
+            }
+        }
+        
+        function agregarMaterial() {
+            const titulo = document.getElementById('titulo').value;
+            const anio = parseInt(document.getElementById('anio').value);
+            
+            if (!titulo || !anio) {
+                alert('⚠️ Por favor, completa todos los campos obligatorios');
+                return;
+            }
+            
+            if (!Material.validarAnio(anio)) {
+                alert('⚠️ El año debe estar entre 1900 y el año actual');
+                return;
+            }
+            
+            let nuevoMaterial;
+            
+            if (tipoSeleccionado === 'libro') {
+                const autor = document.getElementById('autor').value;
+                const isbn = document.getElementById('isbn').value;
+                
+                if (!autor || !isbn) {
+                    alert('⚠️ Por favor, completa todos los campos del libro');
+                    return;
+                }
+                
+                nuevoMaterial = new Libro(titulo, anio, autor, isbn);
+                
+            } else if (tipoSeleccionado === 'revista') {
+                const numeroEdicion = parseInt(document.getElementById('numeroEdicion').value);
+                const editorial = document.getElementById('editorial').value;
+                
+                if (!numeroEdicion || !editorial) {
+                    alert('⚠️ Por favor, completa todos los campos de la revista');
+                    return;
+                }
+                
+                nuevoMaterial = new Revista(titulo, anio, numeroEdicion, editorial);
+                
+            } else if (tipoSeleccionado === 'dvd') {
+                const director = document.getElementById('director').value;
+                const duracion = parseInt(document.getElementById('duracion').value);
+                
+                if (!director || !duracion) {
+                    alert('⚠️ Por favor, completa todos los campos del DVD');
+                    return;
+                }
+                
+                nuevoMaterial = new DVD(titulo, anio, director, duracion);
+            }
+            
+            biblioteca.agregarMaterial(nuevoMaterial);
+            
+            document.getElementById('resultado').innerHTML = `
+                <div class="card success-message">
+                    <h3>✓ ¡Material Agregado!</h3>
+                    <p><strong>${titulo}</strong> ha sido añadido al catálogo de la biblioteca</p>
+                </div>
+            `;
+            
+            limpiarCampos();
+        }
+        
+        function limpiarCampos() {
+            document.getElementById('titulo').value = '';
+            document.getElementById('anio').value = '';
+            document.getElementById('autor').value = '';
+            document.getElementById('isbn').value = '';
+            document.getElementById('numeroEdicion').value = '';
+            document.getElementById('editorial').value = '';
+            document.getElementById('director').value = '';
+            document.getElementById('duracion').value = '';
+            
+            document.querySelectorAll('.material-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            document.getElementById('camposComunes').classList.add('hidden');
+            document.getElementById('camposLibro').classList.add('hidden');
+            document.getElementById('camposRevista').classList.add('hidden');
+            document.getElementById('camposDVD').classList.add('hidden');
+            document.getElementById('btnAgregar').style.display = 'none';
+            tipoSeleccionado = '';
+        }
+        
+        function mostrarInventario() {
+            const materiales = biblioteca.obtenerTodosMateriales();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (materiales.length === 0) {
+                resultadoDiv.innerHTML = `
+                    <div class="card empty-state">
+                        <div class="icon">📚</div>
+                        <h3>No hay materiales en el inventario</h3>
+                        <p>Comienza agregando libros, revistas o DVDs a tu biblioteca</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="card"><h2>📋 Inventario Completo</h2>';
+            
+            for (let material of materiales) {
+                html += material.obtenerDetalles();
+            }
+            
+            html += '</div>';
+            resultadoDiv.innerHTML = html;
+        }
+        
+        function mostrarEstadisticas() {
+            const materiales = biblioteca.obtenerTodosMateriales();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (materiales.length === 0) {
+                resultadoDiv.innerHTML = `
+                    <div class="card empty-state">
+                        <div class="icon">📊</div>
+                        <h3>No hay datos para mostrar</h3>
+                        <p>Agrega materiales para ver las estadísticas</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const totalLibros = biblioteca.contarPorTipo(Libro);
+            const totalRevistas = biblioteca.contarPorTipo(Revista);
+            const totalDVDs = biblioteca.contarPorTipo(DVD);
+            const totalDisponibles = biblioteca.contarDisponibles();
+            
+            resultadoDiv.innerHTML = `
+                <div class="card stats-container">
+                    <h2>📊 Estadísticas de ${biblioteca.nombre}</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-number">${materiales.length}</div>
+                            <div class="stat-label">Total Materiales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-number">${totalLibros}</div>
+                            <div class="stat-label">Libros</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📰</div>
+                            <div class="stat-number">${totalRevistas}</div>
+                            <div class="stat-label">Revistas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💿</div>
+                            <div class="stat-number">${totalDVDs}</div>
+                            <div class="stat-label">DVDs</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-number">${totalDisponibles}</div>
+                            <div class="stat-label">Disponibles</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⊗</div>
+                            <div class="stat-number">${materiales.length - totalDisponibles}</div>
+                            <div class="stat-label">Prestados</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
